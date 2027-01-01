@@ -32,7 +32,8 @@ main() {
     esac
     shift 2
   done
-  [ -d docs/template ] && first=yes
+  # The file, not the folder: Git leaves the folder where Finder has put a .DS_Store in it
+  [ -f docs/template/README.md ] && first=yes
   current=$(scripts/project-name.sh) || fail 'it is not clear which Xcode project is the app'
   [ -d "$current" ] || fail "there is no folder $current for $current.xcodeproj"
 

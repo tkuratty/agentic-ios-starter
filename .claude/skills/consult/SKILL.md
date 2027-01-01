@@ -31,7 +31,7 @@ The user's first message is not a brief from another session.
 
 You may edit `docs/PRODUCT.md`, `docs/STATUS.md` and ADRs yourself, on a branch, to record what the user decided. The user's yes to the text is its review. Nothing else.
 
-**Say these early.** Enrolling in the Apple Developer Program is paid, can take days, and is needed before the upload: mention it when the brief is accepted. An individual account shows the person's legal name as the seller.
+**Say these early.** Enrolling in the Apple Developer Program is paid, can take days, and is needed before the upload: mention it when the brief is accepted. An individual account shows the person's legal name as the seller. The bundle ID is public once the app is in the store: before the user decides on one, say whether it contains their GitHub account name, which would tie the app to that account (`set-up-project`, step 3).
 
 ## Checkpoint
 

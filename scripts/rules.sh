@@ -2,7 +2,7 @@
 # The project's own rules, as text searches. Usage: scripts/rules.sh [root]
 # Tests: scripts/test-rules.sh. The IDs are in docs/DESIGN.md and docs/SECURITY.md.
 set -uo pipefail
-scripts=$(cd "$(dirname "$0")" && pwd)
+scripts=$(cd "$(dirname "$0")" >/dev/null && pwd)
 cd "${1:-$(dirname "$0")/..}" || exit 2
 failed=0
 problem() {

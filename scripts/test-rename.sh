@@ -69,7 +69,7 @@ scripts/rules.sh
 scripts/check-docs.sh >/dev/null
 
 # What Git leaves of the old name where Xcode or a build has run must not confuse the next run
-mkdir -p StarterApp StarterApp.xcodeproj/project.xcworkspace/xcuserdata
+mkdir -p StarterApp StarterApp.xcodeproj/project.xcworkspace/xcuserdata docs/template
 scripts/rules.sh
 refused --project Coffee
 refused

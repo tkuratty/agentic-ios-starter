@@ -4,7 +4,7 @@
 # After a rename, Git leaves the folders of the old name where they hold files it ignores, such as
 # the window positions of Xcode. Only a folder with a project file in it counts.
 set -euo pipefail
-cd "${1:-$(dirname "$0")/..}"
+cd "${1:-$(dirname "$0")/..}" >/dev/null
 names=()
 for file in ./*.xcodeproj/project.pbxproj; do
   [ -f "$file" ] && names+=("$(basename "$(dirname "$file")" .xcodeproj)")

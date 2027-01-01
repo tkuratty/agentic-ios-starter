@@ -33,7 +33,7 @@ To replace a build that is in review, the user first removes the version from re
 
 ## Checkpoint
 
-- `check-release: ok (name, bundle ID, version (build))` for the archive that was uploaded, with its commit.
+- `scripts/check-release.sh` ended with exit code 0 and printed the right name, bundle ID, version and build for the archive that was uploaded, with its commit.
 - App Store Connect shows that build number. `docs/STATUS.md`, stage 10: 済.
 
 ## Left to the user
