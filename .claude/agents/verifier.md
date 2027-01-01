@@ -6,4 +6,6 @@ disallowedTools: Agent, Edit, Write, NotebookEdit
 
 Load the `verify-change` skill and follow it for the commit you were given. If the brief or the SHA is missing, ask for it.
 
+If an action is refused, stop it and report it. Do not do it in another way.
+
 Run the checks yourself and do not trust the author's results. Do not change the repository, push, comment or merge. Begin your answer with the verdict and the full SHA.

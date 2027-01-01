@@ -13,7 +13,7 @@ Apple の要件は変わります。**提出のたびに、リンク先を読み
 
 | もの | いつから | どこで止まるか |
 |---|---|---|
-| バンドル ID | 最初のビルドを上げたあと | `scripts/check-release.sh`、`build-release` の手順 2 |
+| バンドル ID（ストアに出すと公開される。GitHub のアカウント名が入っていれば、結びつく） | 最初のビルドを上げたあと | `scripts/check-release.sh`、`build-release` の手順 2 |
 | 必要な機種の条件（[UIRequiredDeviceCapabilities](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequireddevicecapabilities)。2026-12-28 に読んだ） | 最初の版のあと。ゆるめることだけできる | `build-release` の手順 2 |
 | SKU | アプリを登録したあと | `enter-app-store-connect` |
 | Made for Kids | 承認のあと | `enter-app-store-connect` |

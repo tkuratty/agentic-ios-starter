@@ -29,6 +29,17 @@ expect() { # <pass|fail> <file> <content>. The file gets its old content back
 }
 
 expect pass "$core/A.swift" 'import Foundation'
+# What Git leaves of the old name after a rename is not the project. Everything else still counts
+mkdir -p "$root/Old" "$root/Old.xcodeproj/xcuserdata"
+expect pass "$app/A.swift" 'import SwiftUI'
+expect fail "$app/A.swift" 'print(text)'
+expect fail "$root/Old.xcodeproj/project.pbxproj" 'SWIFT_VERSION = 6.0;'
+for needed in "$app" "$root/Test.xcodeproj/project.pbxproj"; do
+  mv "$needed" "$root/away"
+  expect fail "$core/A.swift" 'import Foundation'
+  mv "$root/away" "$needed"
+done
+rm -r "$root/Old" "$root/Old.xcodeproj"
 expect fail "$core/A.swift" 'import SwiftUI'
 expect fail "$core/A.swift" 'public import UIKit'
 expect fail "$core/A.swift" 'let now = Date()'

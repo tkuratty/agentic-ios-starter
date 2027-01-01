@@ -15,7 +15,7 @@ description: Fills in the public privacy policy and support pages, prepares them
 2. Fill in `docs/release/site/privacy/` and `support/` from `docs/SECURITY.md`. Write only what the code does, and add a line to `docs/release/claims.md` for each claim. Mention what the page host records about visitors.
 3. Run `scripts/check-store-text.sh --final`.
 4. Show the user the full text and get a yes.
-5. Choose the place. The default is GitHub Pages in a **separate public repository that holds only the pages**, because Pages on a free plan needs a public repository and the app's code should not become public with it. The address looks like `https://<account>.github.io/<app>/privacy/`. Choose names that can stay: the addresses are inside published versions.
+5. Choose the place. The default is GitHub Pages in a **separate public repository that holds only the pages**, because Pages on a free plan needs a public repository and the app's code should not become public with it. The address looks like `https://<account>.github.io/<app>/privacy/`. It shows the GitHub account next to the app: tell the user before they choose. An organization or a domain of their own avoids it. Choose names that can stay: the addresses are inside published versions.
 6. After the user's yes, the user publishes, or tells you to do it.
 7. Open both addresses in a browser. Try the contact link.
 8. Put the addresses in `PublicPage.swift` and the texts of `docs/release/`. Open both links from the app.

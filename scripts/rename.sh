@@ -33,7 +33,7 @@ main() {
     shift 2
   done
   [ -d docs/template ] && first=yes
-  current=$(basename ./*.xcodeproj .xcodeproj)
+  current=$(scripts/project-name.sh) || fail 'it is not clear which Xcode project is the app'
   [ -d "$current" ] || fail "there is no folder $current for $current.xcodeproj"
 
   if [ $first = yes ]; then
@@ -45,7 +45,9 @@ main() {
       App | AppCore | AppMain | Swift | SwiftUI | SwiftData | Foundation | UIKit | Testing | Config | docs)
         fail "--project cannot be $project, which is the name of something else" ;;
     esac
-    [ ! -e "$project" ] || fail "$project already exists"
+    for file in "$project" "$project.xcodeproj"; do
+      [ ! -e "$file" ] || fail "$file already exists"
+    done
     # Such as Build: Git would leave the whole app out
     ! git check-ignore -q "$project/file" || fail "--project cannot be $project, which .gitignore skips"
   else

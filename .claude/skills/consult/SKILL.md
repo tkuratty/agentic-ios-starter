@@ -22,9 +22,12 @@ The user's first message is not a brief from another session.
    - **Claude desktop app, with a tool that starts sessions:** start one with its own worktree, and pass the brief as its first message.
    - **Claude desktop app, without that tool:** ask the user to press New session, turn Worktree on and paste the brief.
    - **No separate sessions (CLI and others):** run the `implementer` subagent in a worktree, then the `verifier` subagent on its commit, then push and open the PR. You still do not write the code yourself.
-7. When a child reports ([report.md](report.md)), check it yourself: the PR's diff matches the brief, the verdict names the PR's current commit, and the claims have evidence. A report is not proof.
-8. Tell the user what changed for them, what is not verified, and what they need to try. Ask for the merge as one yes-or-no question.
-9. After the merge, update `docs/STATUS.md` and go back to step 2.
+
+   This order is for what the app offers. If the user says no to a session, or a permission prompt refuses it, stop and ask the user before you take another way. If the app cannot start one here, tell the user which way you take instead.
+7. When a child reports ([report.md](report.md)), check it yourself: the PR's diff matches the brief, the verdict names the PR's current commit, and the claims have evidence. A report is not proof. Look at the exit code of each check, not at its last line. If something was refused, check that it was not done in another way.
+8. Before you ask for the merge, every operation the change added or changed has been pressed in the simulator, on the PR's current commit or an earlier one with the same app code (`check-screens`, step 4). If the report does not show it, have it done first.
+9. Tell the user what changed for them, what is not verified, what was refused, and what they need to try. Ask for the merge as one yes-or-no question. If an operation could not be pressed, the question itself says so: "Deleting an entry was not pressed in the simulator, because … . Merge anyway?"
+10. After the merge, update `docs/STATUS.md` and go back to step 2.
 
 You may edit `docs/PRODUCT.md`, `docs/STATUS.md` and ADRs yourself, on a branch, to record what the user decided. The user's yes to the text is its review. Nothing else.
 

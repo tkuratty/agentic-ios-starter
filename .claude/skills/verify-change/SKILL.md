@@ -17,7 +17,7 @@ There is a commit, a brief, and you did not write any of the change. The author 
    git worktree add --detach "$(mktemp -d)/verify" <SHA>
    ```
 
-2. Run `scripts/check.sh` there. If a screen changed, run `scripts/look.sh` and look at every picture.
+2. Run `scripts/check.sh` there, without a pipe, and read its exit code. Anything but 0 is a `FAIL`, whatever the last line says. If a screen changed, run `scripts/look.sh` and look at every picture. If an operation changed, press it yourself (`check-screens`, step 4).
 3. Read the whole diff against main with the brief next to it:
    - Does it do every "done when", and nothing outside the scope?
    - What input or order of events breaks it? Try it.
@@ -33,7 +33,7 @@ There is a commit, a brief, and you did not write any of the change. The author 
 One verdict, with the full SHA:
 
 - `PASS`: everything was checked and holds.
-- `PASS+NOTES`: may be merged. The notes say what is small, or what only a device can show.
+- `PASS+NOTES`: may be merged. The notes say what is small, what only a device can show, or which changed operation you could not press in the simulator, and why.
 - `FAIL`: must not be merged. Each finding has a file and line, what goes wrong, and how you saw it.
 
 The verdict counts for that commit only. A new commit needs a new one. If no independent verifier can run, say so and leave the PR unmerged.

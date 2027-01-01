@@ -17,6 +17,7 @@ description: First setup of a repository created from the template. Runs scripts
    - `--project`: internal name in English letters. Users never see it, and it cannot change later with the script.
    - `--name`: the name under the icon, up to 30 characters. It can change until submission.
    - `--bundle-id`: such as `com.yourname.app`. **It cannot change after the first upload.** Use a name that will still be right for the next app too.
+     **Before the user decides, say that it is public:** anyone can look up the bundle ID of an app in the store. If your suggestion contains the GitHub account name, say so, and that it ties the app to that account and its public repositories. Offer one without it next to it, such as a domain or a trade name the user has.
 4. On a branch:
 
    ```bash
@@ -29,10 +30,13 @@ description: First setup of a repository created from the template. Runs scripts
 
 To change the name or bundle ID later, run `scripts/rename.sh --name ...` alone. It lists the files that still have the old name.
 
+After the merge, folders with the template's name can stay in a checkout where Xcode or a build has run. They hold only files Git ignores, and the checks skip them.
+
 ## Checkpoint
 
-- `scripts/check.sh` ends with `All checks passed` on the commit.
+- `scripts/check.sh` ends with exit code 0 on the commit.
 - The app folder, the Xcode project, the scheme and `README.md` have the project's own names.
+- The user knew, before choosing, that the bundle ID is public and whether it contains their GitHub account name.
 - `docs/STATUS.md`, stage 2: 済, with the PR.
 
 ## Left to the user

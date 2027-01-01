@@ -18,10 +18,12 @@ Files: <where to look first>
 
 Done when:
 - <something that can be observed>
-- scripts/check.sh passes on the final commit
+- scripts/check.sh ends with exit code 0 on the final commit (not judged by its last line)
+- every operation the change added or changed was pressed in the simulator, or the report says which was not, and why
 - a verifier who did not write the change says PASS or PASS+NOTES for that commit
 - the PR is open
 
 Ask the consultation session, with one short question, when a decision is missing. Do not guess it.
+If the user, a permission prompt or a tool refuses an action, stop that action and report what was refused and what is not done because of it. Do not do it in another way, not even with an allowed tool, unless the user says yes to that way.
 Report with .claude/skills/consult/report.md, in the user's language.
 ```

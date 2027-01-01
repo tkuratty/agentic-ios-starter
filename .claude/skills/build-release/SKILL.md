@@ -12,7 +12,7 @@ Stages 1 to 9 in `docs/STATUS.md` are 済: the app is registered in App Store Co
 ## Steps
 
 1. Read again Apple's pages in `docs/release/checklist.md` that concern the build, and write today's date there.
-2. Confirm the bundle ID with the user one last time. **It cannot change after this upload.** Also confirm device requirements (`UIRequiredDeviceCapabilities`): later versions may only loosen them.
+2. Confirm the bundle ID with the user one last time. **It cannot change after this upload**, and it is public once the app is in the store: say so again if it contains the GitHub account name. Also confirm device requirements (`UIRequiredDeviceCapabilities`): later versions may only loosen them.
 3. `MARKETING_VERSION` in `Config/App.xcconfig` equals the version in App Store Connect.
 4. Run `scripts/check.sh`, `scripts/check-release.sh` and `scripts/check-store-text.sh --final`. All must pass.
 5. The build number is the number of commits, so it always grows. The same number cannot be uploaded twice.

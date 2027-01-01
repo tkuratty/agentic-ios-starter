@@ -18,15 +18,15 @@ You have a brief with goal, scope, constraints and "done when". If one is missin
 5. Handle what goes wrong on this screen: nothing there yet, refused permission, unavailable feature, interrupted by a call or another app, started again after iOS closed it.
 6. Add every new text in every language (the `localize` skill).
 7. The first real feature replaces `SampleCounter` and `MainScreen`. Keep the way to `AboutScreen`.
-8. Run `scripts/check.sh`. If a screen changed, do `check-screens`.
+8. Run `scripts/check.sh`. If a screen or an operation changed, do `check-screens`, including pressing what changed.
 9. Commit. Update the documents the change made wrong, in the same PR.
-10. Have a verifier check that commit (the `verify-change` skill). Fix what it finds, commit, and verify the new commit.
+10. Have a verifier check that commit (the `verify-change` skill). Fix what it finds, repeat 8, commit, and verify the new commit.
 11. Merge main in if it moved, repeat 8 and 10, push, and open the PR with the results.
 
 ## Checkpoint
 
 - Each "done when" of the brief has evidence: a test, a picture you looked at, or "please check on a device".
-- `scripts/check.sh` passed and the verdict names the PR's last commit.
+- `scripts/check.sh` ended with exit code 0, every changed operation was pressed in the simulator or is reported as not pressed, and the verdict names the PR's last commit.
 - The diff contains nothing outside the scope. Follow-ups are in the report.
 
 ## Left to the user

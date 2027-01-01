@@ -45,6 +45,9 @@ refused --project Tea --name Tea --bundle-id com.acme.tea_time
 refused --project Tea --name Tea --bundle-id com.acme.tea --min-ios 12.0
 refused --project Tea --name Tea --bundle-id com.acme.tea --colour red
 refused --project Tea --name Tea --bundle-id
+mkdir Tea.xcodeproj
+refused --project Tea --name Tea --bundle-id com.acme.tea
+rmdir Tea.xcodeproj
 
 scripts/rename.sh --project TeaTimer --name "お茶 & Leaf's 1/2" --bundle-id com.acme.tea-timer \
   --min-ios 18.0 >/dev/null
@@ -65,6 +68,9 @@ plutil -lint -s TeaTimer.xcodeproj/project.pbxproj
 scripts/rules.sh
 scripts/check-docs.sh >/dev/null
 
+# What Git leaves of the old name where Xcode or a build has run must not confuse the next run
+mkdir -p StarterApp StarterApp.xcodeproj/project.xcworkspace/xcuserdata
+scripts/rules.sh
 refused --project Coffee
 refused
 refused --bundle-id com.example.tea

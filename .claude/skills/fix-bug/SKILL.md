@@ -23,7 +23,7 @@ If two fixes based on the same idea fail, the idea is wrong. Test the idea befor
 
 ## Checkpoint
 
-- The test failed before the fix and passes after it. If no test can show it, the steps of 1 were repeated on the fixed build.
+- The test failed before the fix and passes after it. If no test can show it, the steps of 1 were repeated on the fixed build, under conditions in which the old build fails.
 - The PR names the cause, since when it is there, and who could have been affected (lost data, a published version).
 
 ## Left to the user
