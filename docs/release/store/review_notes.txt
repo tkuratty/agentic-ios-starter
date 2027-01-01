@@ -1,0 +1,11 @@
+WHAT THE APP DOES
+{One or two sentences}
+
+WHAT YOU NEED
+- An iPhone with iOS {version} or later. {No account, no sign-in, no network connection}
+
+HOW TO TEST
+1. {Each step, with the name of the button}
+
+PRIVACY
+{What is stored on the device, what is sent and to whom, and why each permission is asked}

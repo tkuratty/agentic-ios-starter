@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- placeholder: remove this line when the real icon is drawn. scripts/render-icon.swift makes the PNG files. -->
+<rect width="1024" height="1024" fill="#E5E5EA"/>
+<rect x="232" y="232" width="560" height="560" rx="120" fill="none" stroke="#8E8E93" stroke-width="48" stroke-dasharray="96 64"/>
+</svg>

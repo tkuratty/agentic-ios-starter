@@ -1,0 +1,19 @@
+// The signing team of this Mac: DEVELOPMENT_TEAM = <Team ID>. Git ignores the file
+#include? "Local.xcconfig"
+
+// The facts about the app that Xcode builds with. scripts/rename.sh changes the first three.
+// Do not set these in Xcode's Build Settings: a value there would win over this file.
+
+// The name under the icon on the Home Screen
+INFOPLIST_KEY_CFBundleDisplayName = Working Name
+// Cannot change after the first upload to App Store Connect
+PRODUCT_BUNDLE_IDENTIFIER = com.example.workingname
+// The oldest iOS the app runs on. Keep AppCore/Package.swift the same
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
+
+// The version in App Store Connect
+MARKETING_VERSION = 1.0
+// Builds for the store pass the number of commits instead (.claude/skills/build-release)
+CURRENT_PROJECT_VERSION = 1
+
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight

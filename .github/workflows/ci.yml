@@ -1,0 +1,34 @@
+name: CI
+
+# To save GitHub Actions minutes, CI does not run on most PRs: the development loop runs on the
+# developer's Mac (AGENTS.md). This runs the checks that need no Mac, on Linux, because macOS
+# minutes cost far more.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'AppCore/Package.swift'
+  schedule:
+    # Every Monday at 19:17 UTC, not on the busy hour
+    - cron: '17 19 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  core:
+    name: Format, rules, instructions and core tests
+    runs-on: ubuntu-latest
+    # swift:6.4.4, pinned by digest
+    container: swift@sha256:59c13ac6d7906b5e6ce9a8c2173c561ff8e21b9a0da3273a4953d880b3c89b1e
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/check.sh --core

@@ -1,0 +1,30 @@
+# Xcode and Swift packages
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+
+# Signing files and secrets
+*.p8
+*.p12
+*.key
+*.pem
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+.envrc
+
+# macOS
+.DS_Store
+
+# Claude Code settings for this machine only (.claude/settings.json is shared and committed)
+.claude/settings.local.json
+.claude/worktrees/
+
+# The signing team of this Mac (Config/App.xcconfig)
+Config/Local.xcconfig
